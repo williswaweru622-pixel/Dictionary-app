@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Look up English words: definitions, pronunciation, audio and synonyms.">
+  <title>Word Lookup</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  
+  <div class="page">
+    <header class="site-header">
+      <h1>Word lookup</h1>
+      <p>Definitions, pronunciation and synonyms for English words.</p>
+    </header>
+
+    <main>
+      <form id="search-form" role="search" aria-label="Dictionary search">
+        <label for="search-input" class="visually-hidden">English word to look up</label>
+        <input id="search-input" name="word" type="search" placeholder="Type a word, e.g. serendipity"
+               autocomplete="off" autocapitalize="none" spellcheck="false" required>
+        <button id="search-button" type="submit">Search</button>
+      </form>
+
+      <section id="results" aria-labelledby="results-heading" aria-busy="false">
+        <h2 id="results-heading" class="visually-hidden">Search results</h2>
+
+        <!-- Announced to screen readers when it changes -->
+        <p id="status" role="status">Search for a word to see its definitions.</p>
+
+        <article id="word-card" aria-labelledby="word-title" hidden>
+          <header class="word-header">
+            <h3 id="word-title"></h3>
+            <span id="phonetic"></span>
+            <button id="play-button" type="button" hidden>
+              <span class="play-icon" aria-hidden="true">&#9654;</span>
+              <span>Listen</span>
+            </button>
+          </header>
+
+          <!-- Fallback or error message about the audio -->
+          <p id="audio-note" class="note" role="status" hidden></p>
+
+          <!-- Meanings are inserted here by JavaScript -->
+          <div id="meanings"></div>
+
+          <p class="source" id="source" hidden></p>
+        </article>
+      </section>
+    </main>
+
+    <audio id="audio-player" preload="none"></audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
